@@ -13,10 +13,16 @@ git_tags = subprocess.Popen(
 tags = git_tags.stdout.read()
 git_tags.stdout.close()
 tags = tags.decode("utf-8").split("\n")
+tags = [t for t in tags if t]
 tags.sort()
 
-# PEP 440 won't accept the v in front, so here we remove it, strip the new line and decode the byte stream
-VERSION_FROM_GIT_TAG = tags[-1][1:]
+# PEP 440 won't accept the leading 'v' in tags, so remove it. If no tags are
+# available (e.g. isolated build environment without a .git directory), fall
+# back to a safe default version instead of ending up with an empty string.
+if tags:
+    VERSION_FROM_GIT_TAG = tags[-1][1:]
+else:
+    VERSION_FROM_GIT_TAG = "0.0.0"
 
 setup(
     name="fastpathplanning",
@@ -36,6 +42,8 @@ setup(
     classifiers=[
         "Programming Language :: Python :: 3",
     ],
-    authors=[ "Tobia Marcucci", "Parth Nobel"],
-    author_emails=["tobiam@mit.edu", "ptnobel@stanford.edu"],
+    # setuptools/distutils expect a single string for author and author_email.
+    # Preserve contributor information by joining multiple names/emails.
+    author=", ".join(["Tobia Marcucci", "Parth Nobel"]),
+    author_email=", ".join(["tobiam@mit.edu", "ptnobel@stanford.edu"]),
 )
