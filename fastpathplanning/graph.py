@@ -7,13 +7,18 @@ from itertools import product
 
 class LineGraph(nx.Graph):
 
-    def __init__(self, B, verbose=True, solver='CLARABEL', *args, **kwargs):
+    # def __init__(self, B, verbose=True, solver='CLARABEL', *args, **kwargs):
+    def __init__(self, B, incoming_graph_data = None, **attr):
+
+        verbose = attr.pop('verbose', True)
+        solver = attr.pop('solver', 'CLARABEL')
+
+        # Initialize and store boxes.
+        super().__init__(incoming_graph_data, **attr)
 
         if verbose:
             print('Computing line graph')
 
-        # Initialize and store boxes.
-        super().__init__(*args, **kwargs)
         self.B = B
         self.solver = solver
 

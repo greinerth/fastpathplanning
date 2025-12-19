@@ -10,7 +10,7 @@ class SafeSet:
         tic = time()
 
         if verbose:
-            print(f'Preprocessing phase:')
+            print('Preprocessing phase:')
 
         L = np.array(L)
         U = np.array(U)

@@ -1,8 +1,13 @@
-import numpy as np
+from bisect import bisect_left, bisect_right
 from copy import copy
 from itertools import product
-from bisect import bisect_left, bisect_right
+
+import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle
+import numpy as np
+
 from fastpathplanning.graph import LineGraph
+
 
 class Box:
 
@@ -42,8 +47,6 @@ class Box:
 
     def plot2d(self, label=None, **kwargs):
 
-        import matplotlib.pyplot as plt
-        from matplotlib.patches import Rectangle
         assert self.d == 2
         options = {'fc':'lightcyan', 'ec':'k'}
         options.update(kwargs)
@@ -148,11 +151,9 @@ class BoxCollection:
 
     def line_graph(self, verbose=True, solver='CLARABEL'):
 
-        return LineGraph(self, verbose, solver)
+        return LineGraph(self, verbose=verbose, solver=solver)
 
     def plot2d(self, subset=None, label=None, frame_ratio=50, **kwargs):
-        import matplotlib.pyplot as plt
-        from matplotlib.patches import Rectangle
 
         plot_box = np.array([plt.gca().get_xlim(), plt.gca().get_ylim()]).T
         for i, box in enumerate(self.boxes):
